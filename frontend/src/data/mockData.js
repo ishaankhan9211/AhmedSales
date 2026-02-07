@@ -107,7 +107,7 @@ export const companyInfo = {
   name: 'Ahmed Sales',
   tagline: 'Quality and Trust',
   logo: 'https://customer-assets.emergentagent.com/job_wild-treasures/artifacts/ffr48dn4_Ahmed%20Sales.png',
-  phone: '7470337992',
+  phone: '+91 7470337992',
   email: 'ahmedsalestms@gmail.com',
   whatsapp: '917470337992',
   gst: 'GST Number: 23CQTPK9039E1ZI',
