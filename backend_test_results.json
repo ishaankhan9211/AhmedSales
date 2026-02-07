@@ -1,70 +1,100 @@
 {
   "summary": {
-    "total_tests": 10,
-    "passed_tests": 7,
-    "failed_tests": 3,
-    "success_rate": 70.0
+    "total_tests": 15,
+    "passed_tests": 15,
+    "failed_tests": 0,
+    "success_rate": 100.0
   },
   "test_results": [
     {
       "test": "API Health Check",
       "success": true,
       "details": "Status: 200, Message: Ahmed Sales API - Running successfully",
-      "timestamp": "2026-02-07T09:32:11.162190"
+      "timestamp": "2026-02-07T09:33:07.975941"
     },
     {
       "test": "Admin Login",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2026-02-07T09:32:11.522105"
+      "timestamp": "2026-02-07T09:33:08.240018"
     },
     {
       "test": "Admin Token Retrieved",
       "success": true,
       "details": "Token stored for authenticated requests",
-      "timestamp": "2026-02-07T09:32:11.522741"
+      "timestamp": "2026-02-07T09:33:08.240621"
     },
     {
       "test": "Get All Products",
       "success": true,
       "details": "Status: 200, Items: 8",
-      "timestamp": "2026-02-07T09:32:11.586583"
+      "timestamp": "2026-02-07T09:33:08.287211"
     },
     {
       "test": "Get Wholesale Products",
       "success": true,
       "details": "Status: 200, Items: 5",
-      "timestamp": "2026-02-07T09:32:11.628767"
+      "timestamp": "2026-02-07T09:33:08.326348"
     },
     {
       "test": "Get Retail Products",
       "success": true,
       "details": "Status: 200, Items: 3",
-      "timestamp": "2026-02-07T09:32:11.676031"
+      "timestamp": "2026-02-07T09:33:08.362964"
     },
     {
       "test": "Create Inquiry (Public)",
-      "success": false,
-      "details": "Expected 200, got 403. Error: Not authenticated",
-      "timestamp": "2026-02-07T09:32:11.735460"
+      "success": true,
+      "details": "Status: 200, Message: Test inquiry for bulk order",
+      "timestamp": "2026-02-07T09:33:08.430905"
     },
     {
       "test": "Get All Inquiries (Admin)",
-      "success": false,
-      "details": "Expected 200, got 403. Error: Not authenticated",
-      "timestamp": "2026-02-07T09:32:11.805044"
+      "success": true,
+      "details": "Status: 200, Items: 1",
+      "timestamp": "2026-02-07T09:33:08.479398"
     },
     {
       "test": "Create Product (Admin)",
       "success": true,
-      "details": "Status: 200, Items: 8",
-      "timestamp": "2026-02-07T09:32:11.859296"
+      "details": "Status: 200",
+      "timestamp": "2026-02-07T09:33:08.519014"
+    },
+    {
+      "test": "Get Single Product",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2026-02-07T09:33:08.559949"
+    },
+    {
+      "test": "Update Product (Admin)",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2026-02-07T09:33:08.604913"
+    },
+    {
+      "test": "Delete Product (Admin)",
+      "success": true,
+      "details": "Status: 200, Message: Product deleted successfully",
+      "timestamp": "2026-02-07T09:33:08.649246"
     },
     {
       "test": "Create Inquiry for Admin Test",
-      "success": false,
-      "details": "Expected 200, got 403. Error: Not authenticated",
-      "timestamp": "2026-02-07T09:32:11.909803"
+      "success": true,
+      "details": "Status: 200, Message: Admin test inquiry",
+      "timestamp": "2026-02-07T09:33:08.687873"
+    },
+    {
+      "test": "Get Single Inquiry (Admin)",
+      "success": true,
+      "details": "Status: 200, Message: Admin test inquiry",
+      "timestamp": "2026-02-07T09:33:08.731404"
+    },
+    {
+      "test": "Update Inquiry Status (Admin)",
+      "success": true,
+      "details": "Status: 200, Message: Admin test inquiry",
+      "timestamp": "2026-02-07T09:33:08.772886"
     }
   ]
 }
