@@ -129,7 +129,7 @@ class AhmedSalesAPITester:
         success, inquiry = self.run_test(
             "Create Inquiry (Public)",
             "POST",
-            "inquiries",
+            "inquiries/",
             200,
             data=inquiry_data
         )
