@@ -136,7 +136,7 @@ class AhmedSalesAPITester:
         
         # Test get all inquiries (admin only)
         if self.token:
-            self.run_test("Get All Inquiries (Admin)", "GET", "inquiries", 200)
+            self.run_test("Get All Inquiries (Admin)", "GET", "inquiries/", 200)
         
         return success, inquiry
 
