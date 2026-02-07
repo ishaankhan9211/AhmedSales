@@ -1,16 +1,48 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShoppingCart, Package, IndianRupee, Check } from 'lucide-react';
-import { retailProducts } from '../data/mockData';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Card, CardContent } from '../components/ui/card';
+import { productsApi } from '../services/api';
+import { toast } from 'sonner';
 
 export const Retail = () => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const loadProducts = async () => {
+    try {
+      setLoading(true);
+      const response = await productsApi.getRetail();
+      setProducts(response.data);
+    } catch (error) {
+      console.error('Error loading retail products:', error);
+      toast.error('Failed to load products');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleWhatsAppOrder = (product) => {
     const message = `Hi, I'm interested in ordering ${product.name} (₹${product.price}). Please provide more details.`;
     const whatsappUrl = `https://wa.me/917470337992?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen pt-32 pb-20 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-amber-700 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading products...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen pt-32 pb-20 bg-gradient-to-br from-white via-amber-50/30 to-white">
@@ -32,14 +64,14 @@ export const Retail = () => {
 
         {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {retailProducts.map((product) => (
+          {products.map((product) => (
             <Card
               key={product.id}
               className="group overflow-hidden border-2 border-amber-100 hover:border-amber-400 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
             >
               <div className="relative h-72 overflow-hidden">
                 <img
-                  src={product.image}
+                  src={product.displayImage}
                   alt={product.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
