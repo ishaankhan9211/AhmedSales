@@ -110,7 +110,7 @@ export const companyInfo = {
   phone: '7470337992',
   email: 'ahmedsalestms@gmail.com',
   whatsapp: '917470337992',
-  gst: 'GST Number: Will be updated',
+  gst: 'GST Number: 23CQTPK9039E1ZI',
   address: {
     line1: 'Ahmed Sales Trading Company',
     line2: 'Main Market Area',
