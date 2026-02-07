@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "total_tests": 10,
+    "passed_tests": 7,
+    "failed_tests": 3,
+    "success_rate": 70.0
+  },
+  "test_results": [
+    {
+      "test": "API Health Check",
+      "success": true,
+      "details": "Status: 200, Message: Ahmed Sales API - Running successfully",
+      "timestamp": "2026-02-07T09:32:11.162190"
+    },
+    {
+      "test": "Admin Login",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2026-02-07T09:32:11.522105"
+    },
+    {
+      "test": "Admin Token Retrieved",
+      "success": true,
+      "details": "Token stored for authenticated requests",
+      "timestamp": "2026-02-07T09:32:11.522741"
+    },
+    {
+      "test": "Get All Products",
+      "success": true,
+      "details": "Status: 200, Items: 8",
+      "timestamp": "2026-02-07T09:32:11.586583"
+    },
+    {
+      "test": "Get Wholesale Products",
+      "success": true,
+      "details": "Status: 200, Items: 5",
+      "timestamp": "2026-02-07T09:32:11.628767"
+    },
+    {
+      "test": "Get Retail Products",
+      "success": true,
+      "details": "Status: 200, Items: 3",
+      "timestamp": "2026-02-07T09:32:11.676031"
+    },
+    {
+      "test": "Create Inquiry (Public)",
+      "success": false,
+      "details": "Expected 200, got 403. Error: Not authenticated",
+      "timestamp": "2026-02-07T09:32:11.735460"
+    },
+    {
+      "test": "Get All Inquiries (Admin)",
+      "success": false,
+      "details": "Expected 200, got 403. Error: Not authenticated",
+      "timestamp": "2026-02-07T09:32:11.805044"
+    },
+    {
+      "test": "Create Product (Admin)",
+      "success": true,
+      "details": "Status: 200, Items: 8",
+      "timestamp": "2026-02-07T09:32:11.859296"
+    },
+    {
+      "test": "Create Inquiry for Admin Test",
+      "success": false,
+      "details": "Expected 200, got 403. Error: Not authenticated",
+      "timestamp": "2026-02-07T09:32:11.909803"
+    }
+  ]
+}
