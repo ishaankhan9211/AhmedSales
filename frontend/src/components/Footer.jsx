@@ -52,6 +52,11 @@ export const Footer = () => {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link to="/admin/login" className="text-emerald-300 hover:text-white hover:translate-x-1 inline-block transition-all duration-300 font-semibold">
+                  Admin Login
+                </Link>
+              </li>
             </ul>
           </div>
 
