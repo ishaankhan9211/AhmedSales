@@ -221,7 +221,7 @@ class AhmedSalesAPITester:
         success, inquiry = self.run_test(
             "Create Inquiry for Admin Test",
             "POST",
-            "inquiries",
+            "inquiries/",
             200,
             data=inquiry_data
         )
