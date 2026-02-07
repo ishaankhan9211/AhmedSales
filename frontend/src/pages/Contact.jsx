@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, MessageSquare, Send, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageSquare, Send } from 'lucide-react';
 import { companyInfo } from '../data/mockData';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
 import { toast } from 'sonner';
+import { inquiriesApi } from '../services/api';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -30,8 +31,8 @@ export const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      await inquiriesApi.create(formData);
       toast.success('Inquiry submitted successfully! We will contact you soon.', {
         duration: 5000,
       });
@@ -44,8 +45,12 @@ export const Contact = () => {
         quantity: '',
         message: ''
       });
+    } catch (error) {
+      console.error('Error submitting inquiry:', error);
+      toast.error('Failed to submit inquiry. Please try WhatsApp instead.');
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   const handleWhatsAppClick = () => {
