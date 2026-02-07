@@ -163,7 +163,7 @@ class AhmedSalesAPITester:
         success, product = self.run_test(
             "Create Product (Admin)",
             "POST",
-            "products",
+            "products/",
             200,
             data=product_data
         )
