@@ -103,7 +103,7 @@ class AhmedSalesAPITester:
     def test_products_endpoints(self):
         """Test all product endpoints"""
         # Test get all products
-        success, products = self.run_test("Get All Products", "GET", "products", 200)
+        success, products = self.run_test("Get All Products", "GET", "products/", 200)
         
         # Test get wholesale products
         self.run_test("Get Wholesale Products", "GET", "products/wholesale", 200)
